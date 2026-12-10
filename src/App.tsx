@@ -1,14 +1,21 @@
 import { Button } from "./components/ui/button";
-import { Card } from "./components/ui/card";
+import { Card } from "./components/Card";
 import { Input } from "./components/ui/input";
-import { Link, BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { useTheme } from "@/components/theme-provider";
 
+import { Link, BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { Sun, Moon } from "lucide-react";
 function Header() {
+  const { theme, setTheme } = useTheme();
+
   return (
     <div className="flex h-16 justify-between p-4 shadow-md">
       <p className="text-4xl font-extrabold">Bharat</p>
 
-      <Input />
+      <Input className="w-1/3" placeholder="Search anything" />
+      <p onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+        {theme === "light" ? <Moon /> : <Sun />}
+      </p>
     </div>
   );
 }
@@ -34,6 +41,7 @@ function Sidebar() {
       <SidebarButton to="/">Granths</SidebarButton>
       <SidebarButton to="/">Sahitya</SidebarButton>
       <SidebarButton to="/">Personalities</SidebarButton>
+      <SidebarButton to="/">Books</SidebarButton>
       <SidebarButton to="/links">Links</SidebarButton>
     </div>
   );
@@ -44,11 +52,11 @@ function PageContent({ children }) {
 
 function Links() {
   return (
-    <div className="flex flex-col">
-      <Button variant="link">https://www.brhat.in/</Button>
-      <Button variant="link">https://hyperquest.in/</Button>
-      <Button variant="link">https://vedicheritage.gov.in/</Button>
-      <Button variant="link">https://yoga.ayush.gov.in/</Button>
+    <div className="grid grid-cols-4 gap-4">
+      <Card className="" to="https://www.brhat.in/">
+        Brhat
+      </Card>
+      <Card to="https://hyperquest.in/">hyperquest</Card>
     </div>
   );
 }
