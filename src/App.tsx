@@ -1,21 +1,77 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "./components/ui/button";
+import { Card } from "./components/ui/card";
+import { Input } from "./components/ui/input";
+import { Link, BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
-export function App() {
+function Header() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="flex h-16 justify-between p-4 shadow-md">
+      <p className="text-4xl font-extrabold">Bharat</p>
+
+      <Input />
     </div>
-  )
+  );
 }
 
-export default App
+function SidebarButton({ to, children }) {
+  return (
+    <Button variant={"outline"}>
+      <Link to={to}>{children}</Link>
+    </Button>
+  );
+}
+function Sidebar() {
+  return (
+    <div className="flex max-w-1/5 flex-col gap-2 bg-card p-4">
+      <SidebarButton to="/">Yoga</SidebarButton>
+      <SidebarButton to="/">Pranayama</SidebarButton>
+      <SidebarButton to="/">mudra</SidebarButton>
+      <SidebarButton to="/">ayurveda</SidebarButton>
+      <SidebarButton to="/">jyotish</SidebarButton>
+      <SidebarButton to="/">Sanskrit</SidebarButton>
+      <SidebarButton to="/">Itihaas</SidebarButton>
+      <SidebarButton to="/">Kala</SidebarButton>
+      <SidebarButton to="/">Granths</SidebarButton>
+      <SidebarButton to="/">Sahitya</SidebarButton>
+      <SidebarButton to="/">Personalities</SidebarButton>
+      <SidebarButton to="/links">Links</SidebarButton>
+    </div>
+  );
+}
+function PageContent({ children }) {
+  return <div className="flex-1 bg-background p-4">{children}</div>;
+}
+
+function Links() {
+  return (
+    <div className="flex flex-col">
+      <Button variant="link">https://www.brhat.in/</Button>
+      <Button variant="link">https://hyperquest.in/</Button>
+      <Button variant="link">https://vedicheritage.gov.in/</Button>
+      <Button variant="link">https://yoga.ayush.gov.in/</Button>
+    </div>
+  );
+}
+
+function Home() {
+  return <div className="rounded-lg border bg-card p-4 shadow-md">Home</div>;
+}
+
+export default function App() {
+  return (
+    <div className="flex min-h-screen w-full">
+      <Router>
+        <Sidebar />
+        <div className="flex flex-1 flex-col">
+          <Header />
+          <PageContent>
+            <Routes>
+              <Route path="/" element={<Home />}></Route>
+              <Route path="/links" element={<Links />}></Route>
+            </Routes>
+          </PageContent>
+        </div>
+      </Router>
+    </div>
+  );
+}
